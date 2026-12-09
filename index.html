@@ -63,7 +63,7 @@
 
             global.HEROES = [
                 'Abaddon', 'Alchemist', 'Ancient Apparition', 'Anti-Mage', 'Arc Warden', 'Axe', 'Bane', 'Batrider',
-                'Beastmaster', 'Bloodseeker', 'Bounty Hunter', 'Brewmaster', 'Bristleback', 'Broodmother',
+                'Beastmaster', 'Bex & Bogg', 'Bloodseeker', 'Bounty Hunter', 'Brewmaster', 'Bristleback', 'Broodmother',
                 'Centaur Warrunner', 'Chaos Knight', 'Chen', 'Clinkz', 'Clockwerk', 'Crystal Maiden', 'Dark Seer', 'Dark Willow', 'Dawnbreaker', 'Dazzle',
                 'Death Prophet', 'Disruptor', 'Doom', 'Dragon Knight', 'Drow Ranger', 'Earth Spirit', 'Earthshaker',
                 'Elder Titan', 'Ember Spirit', 'Enchantress', 'Enigma', 'Faceless Void', 'Grimstroke', 'Gyrocopter', 'Hoodwink', 'Huskar',
@@ -78,6 +78,10 @@
                 'Underlord', 'Undying', 'Ursa', 'Vengeful Spirit', 'Venomancer', 'Viper', 'Visage', 'Void Spirit', 'Warlock', 'Weaver',
                 'Windranger', 'Winter Wyvern', 'Witch Doctor', 'Wraith King', 'Zeus'
             ];
+
+            global.heroAssetName = function (hero) {
+                return hero.split(' & ')[0];
+            };
 
             let requestedHero = global.location.search.slice(1).replace(/\+/g, ' ');
 
@@ -228,7 +232,7 @@
                     const link = document.createElement('a');
                     const name = document.createElement('span');
 
-                    item.className = 'herolist__hero ' + heroClassName(hero);
+                    item.className = 'herolist__hero ' + heroClassName(window.heroAssetName(hero));
                     link.className = 'herolist__hero__link';
                     link.title = hero;
                     link.setAttribute('aria-label', hero);

@@ -232,7 +232,7 @@
     patch: PATCH,
     el: tipContainer,
     urlFor: function (hero) {
-      const fileName = hero.toLowerCase().replace(/ /ig, '_') + '.html';
+      const fileName = global.heroAssetName(hero).toLowerCase().replace(/ /ig, '_') + '.html';
       return global.JOKEMODE === true ? 'tips/joketips/' + fileName : 'tips/' + fileName;
     }
   });
